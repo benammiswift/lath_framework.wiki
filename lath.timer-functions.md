@@ -4,14 +4,34 @@ the lath.timer functionality operates as a stack, whereby whenever you use the t
 
 The basic structure of these timers are as follows - 
 
-- Name : This is a name for your timer, it's used to store the timer inside the stack (this means each timer that may exist at the same time must have a 
+- **Name** : This is a name for your timer, it's used to store the timer inside the stack (this means each timer that may exist at the same time must have a 
          unique name)
-- Current : This is the current position of the timer (for example if you were moving a value from 1 to 2 using a timer, you would start with current as 1)
-- Target : This is the target value for the timer 
-- Speed Multiplier : This multiplier is applied to the delta time when the timer is update ( for example if you had an animation which had a 1 second time 
+- **Current **: This is the current position of the timer (for example if you were moving a value from 1 to 2 using a timer, you would start with current as 1)
+- **Target** : This is the target value for the timer 
+- **Speed Multiplier** : This multiplier is applied to the delta time when the timer is update ( for example if you had an animation which had a 1 second time 
                      but you want the animation to take 0.5 seconds, you would apply a multiplier of 2.) For pure timing functionality a function that 
                      facades this is provided.
-- Completion Callback Function : This function is called once the timer is complete. I'm sure you can think of your own uses for this. These callback 
+- **Completion Callback Function** : This function is called once the timer is complete. I'm sure you can think of your own uses for this. These callback 
                                  functions are optional
-- Update Callback Function : This function is called every time the timer gets updated and can contain whatever you like (think updating animations). 
+- **Update Callback Function **: This function is called every time the timer gets updated and can contain whatever you like (think updating animations). 
                              These callback functions are optional
+
+
+# **Functions :**
+
+## **lath.timer.setTimeout()**
+
+This function provides a simpler facade to the core timer functionality and is intended to operate like Javascript's SetTimeout function. It is intended to be used for timing and not really anything which doesn't operate in realtime (needs a multiplier).
+
+usage : `lath.timer.setTimeout(name, timeout, completionCallback, updateCallback)`
+
+arguments : 
+
+- **name** : This is a name for your timer, this must be unique as identically named timers will overwrite each other
+- **timeout** : This is the duration of the timer until the completion callback is called
+- **completionCallback** : A function to be called upon the timeout's completion (optional)
+- **updateCallback** : A function which is called on every update throughout the timer's lifecycle (optional)
+
+
+
+
