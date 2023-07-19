@@ -19,6 +19,8 @@ The basic structure of these timers are as follows -
 
 # **Functions :**
 
+**Note** : For functions which have the optional callbacks, if you wish to use the UpdateCallback but not the completionCallback, simply pass nil as the argument for completionCallback. To miss off updateCallback, this argument can simply not be included in your function call
+
 ## **lath.timer.setTimeout()**
 
 This function provides a simpler facade to the core timer functionality and is intended to operate like Javascript's SetTimeout function. It is intended to be used for timing and not really anything which doesn't operate in realtime (needs a multiplier).
@@ -32,6 +34,19 @@ arguments :
 - **completionCallback** : A function to be called upon the timeout's completion (optional)
 - **updateCallback** : A function which is called on every update throughout the timer's lifecycle (optional)
 
+## **lath.timer.push()**
 
+This is the big function with the full timer functionality, this is intended to be used for things such as driving animations where the range may not necessarily be range that marries up with realtime. As with the example given above, if you need to drive an animation whose TS animation length doesn't match the real world animation length, then this function is what you need.
+
+usage : `lath.timer.push (name, current, target, speedMultiplier, completionCallback, updateCallback)`
+
+arguments : 
+
+- **name** : This is a name for your timer, this must be unique as identically named timers will overwrite each other
+- **current** : This is the starting value for your timer and the value which is updated as it moves towards it's target
+- **target** : This is the target of the timer, the current will move towards it according to deltatime * speedMultiplier
+- **speedMultiplier** : This is multiplied with the delta time in update every time the timer is updated
+- **completionCallback** : A function to be called upon the timeout's completion (optional)
+- **updateCallback** : A function which is called on every update throughout the timer's lifecycle (optional)
 
 
