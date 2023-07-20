@@ -6,7 +6,7 @@ Example of valid arguments inside the RV Number:
 
 `|arg1=200`
 
-The default delimiter for lath.rvParse is the `|` pipe character. Then `arg1` is the argument name, The `=` is then required and the argument value is placed after it. As stated above, the arguments are all parsed, you dont need to specifically look for an argument.
+The default delimiter for lath.rvParse is the `|` pipe character, the delimiter can be overridden but this isn't recommended. Then `arg1` is the argument name, The `=` is then required and the argument value is placed after it. As stated above, the arguments are all parsed, you dont need to specifically look for an argument.
 
 This example argument would return a table structurally identical this : `{ ['arg1'] = 200,}`
 
