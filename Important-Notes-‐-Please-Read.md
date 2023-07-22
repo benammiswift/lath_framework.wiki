@@ -18,3 +18,11 @@ get the order correct to avoid behaviours. Follow these steps;
 1. Ensure you import the original scripts at the top if your file using `require()`
 2. Reassign any functions from the original script directly below the `require()`. for example `oldUpdate = Update`
 3. Require in lath using `require()` **below** these reassignments. This ensures that you have stored the original script's Update() function somewhere else before lath overwrites Update() with it's own
+
+# Other functions that lath will define itself
+
+The details of these functions are in their respective pages as below
+
+* `OnControlValueChange()` : This function is defined by `lath.event` . See that function's page for further details
+* `OnSave()` : This function is defined by `lath.persist` . See that function's page for further details
+* `OnResume()` : This function is defined by `lath.persist` . See that function's page for further details
